@@ -1,0 +1,179 @@
+{
+  "schema_version": "1",
+  "proposal": {
+    "title": "Consulting landing page",
+    "client_name": null,
+    "executive_summary": "Design and build a responsive page using supplied copy and logo.",
+    "objectives": [
+      "Explain three services and enable contact enquiries."
+    ],
+    "scope": [
+      {
+        "description": "Design responsive layouts",
+        "deliverables": [
+          "Desktop and mobile layouts"
+        ],
+        "service_id": "web_design",
+        "hours": {
+          "minimum": "4",
+          "maximum": "6"
+        },
+        "rationale": "One page using existing branding.",
+        "confidence": "medium",
+        "can_price": true,
+        "review_required": false,
+        "review_reason": null
+      },
+      {
+        "description": "Build the page and form",
+        "deliverables": [
+          "Responsive page",
+          "Contact form"
+        ],
+        "service_id": "web_development",
+        "hours": {
+          "minimum": "8",
+          "maximum": "12"
+        },
+        "rationale": "Basic form; hosting and delivery need confirmation.",
+        "confidence": "medium",
+        "can_price": true,
+        "review_required": true,
+        "review_reason": "Confirm form delivery and hosting."
+      }
+    ],
+    "timeline": [
+      {
+        "name": "Design and build",
+        "duration": "About two weeks, tentative",
+        "description": "Confirm availability and approvals before scheduling."
+      }
+    ],
+    "assumptions": [
+      "Logo and copy will be provided."
+    ],
+    "exclusions": [
+      "Ongoing maintenance and hosting fees."
+    ],
+    "risks": [
+      "Late feedback may affect the tentative schedule."
+    ],
+    "unanswered_questions": [
+      "Where should contact submissions be delivered?"
+    ],
+    "next_steps": [
+      "Confirm scope, hosting and availability before approval."
+    ],
+    "human_review_flags": [
+      "Validate effort and schedule before sending."
+    ]
+  },
+  "quotation": {
+    "currency": "USD",
+    "default_hourly_rate": "75.00",
+    "cli_rate_override": null,
+    "lines": [
+      {
+        "scope_index": 0,
+        "service_id": "web_design",
+        "hours": {
+          "minimum": "4",
+          "maximum": "6"
+        },
+        "hourly_rate": "90.00",
+        "minimum_cost": "360.00",
+        "maximum_cost": "540.00",
+        "missing_information": null
+      },
+      {
+        "scope_index": 1,
+        "service_id": "web_development",
+        "hours": {
+          "minimum": "8",
+          "maximum": "12"
+        },
+        "hourly_rate": "75.00",
+        "minimum_cost": "600.00",
+        "maximum_cost": "900.00",
+        "missing_information": null
+      }
+    ],
+    "estimated_hours": {
+      "minimum": "12",
+      "maximum": "18"
+    },
+    "complete": true,
+    "priced_subtotal_minimum": "960.00",
+    "priced_subtotal_maximum": "1440.00",
+    "total_minimum": "960.00",
+    "total_maximum": "1440.00",
+    "review_required": true
+  },
+  "configuration": {
+    "freelancer_name": "Alex Morgan",
+    "business_name": "Morgan Studio",
+    "contact": "hello@example.test",
+    "currency": "USD",
+    "default_hourly_rate": "75.00",
+    "services": [
+      {
+        "id": "web_design",
+        "name": "Website design",
+        "description": "Responsive page layouts and visual design using supplied brand assets.",
+        "scope_hints": [
+          "landing page design",
+          "mobile layout"
+        ],
+        "hourly_rate": "90.00"
+      },
+      {
+        "id": "web_development",
+        "name": "Website development",
+        "description": "Build responsive websites and basic contact forms.",
+        "scope_hints": [
+          "landing page",
+          "contact form",
+          "mobile website"
+        ],
+        "hourly_rate": null
+      },
+      {
+        "id": "api_integration",
+        "name": "API integration",
+        "description": "Connect an existing application to a documented external API.",
+        "scope_hints": [
+          "API client",
+          "webhook"
+        ],
+        "hourly_rate": null
+      },
+      {
+        "id": "automation",
+        "name": "Workflow automation",
+        "description": "Small local scripts for repetitive data and file tasks.",
+        "scope_hints": [
+          "CSV processing",
+          "file automation"
+        ],
+        "hourly_rate": null
+      }
+    ],
+    "tone": "professional",
+    "payment_terms": "50% deposit after scope approval; balance on acceptance.",
+    "revision_policy": "Two consolidated revision rounds within the approved scope.",
+    "business_terms": [],
+    "inference": {
+      "endpoint": "http://127.0.0.1:11434",
+      "model": "qwen2.5:3b",
+      "timeout_seconds": 180,
+      "num_predict": 2048,
+      "num_ctx": 8192,
+      "temperature": 0.0,
+      "num_thread": 2,
+      "max_brief_chars": 4000
+    }
+  },
+  "style": "professional",
+  "attempts": 0,
+  "inference_seconds": 0.0
+}

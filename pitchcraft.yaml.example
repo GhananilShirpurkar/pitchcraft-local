@@ -1,0 +1,37 @@
+# Example rates are illustrative values, not market benchmarks.
+freelancer_name: Alex Morgan
+business_name: Morgan Studio
+contact: hello@example.test
+currency: USD  # Supported: USD, INR, EUR, GBP, CAD, AUD (2 decimals); JPY (0).
+default_hourly_rate: "75.00"  # CLI --rate replaces this default only.
+tone: professional  # friendly, professional, concise
+payment_terms: "50% deposit after scope approval; balance on acceptance."
+revision_policy: "Two consolidated revision rounds within the approved scope."
+business_terms: []
+services:
+  - id: web_design
+    name: Website design
+    description: Responsive page layouts and visual design using supplied brand assets.
+    scope_hints: [landing page design, mobile layout]
+    hourly_rate: "90.00"  # Explicit service rates retain precedence over --rate.
+  - id: web_development
+    name: Website development
+    description: Build responsive websites and basic contact forms.
+    scope_hints: [landing page, contact form, mobile website]
+  - id: api_integration
+    name: API integration
+    description: Connect an existing application to a documented external API.
+    scope_hints: [API client, webhook]
+  - id: automation
+    name: Workflow automation
+    description: Small local scripts for repetitive data and file tasks.
+    scope_hints: [CSV processing, file automation]
+inference:
+  endpoint: http://127.0.0.1:11434  # Only loopback; localhost is pinned to 127.0.0.1.
+  model: qwen2.5:3b  # Must already be installed. Never pulled automatically.
+  timeout_seconds: 180  # Per attempt, maximum two attempts.
+  num_predict: 2048
+  num_ctx: 8192
+  num_thread: 2  # CPU friendly; no GPU acceleration assumed.
+  temperature: 0
+  max_brief_chars: 4000
