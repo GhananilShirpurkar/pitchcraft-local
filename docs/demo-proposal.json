@@ -1,0 +1,192 @@
+{
+  "schema_version": "1",
+  "proposal": {
+    "title": "Freelance Website Design & Development Proposal",
+    "client_name": null,
+    "executive_summary": "The project aims to create a modern, responsive landing page for your consulting business that incorporates your existing logo and copy. The scope includes design and development of the landing page, mobile layout, contact form integration, and is expected to be completed within two weeks.",
+    "objectives": [
+      "Design a modern, responsive landing page",
+      "Create a mobile-friendly version of the landing page",
+      "Include a contact form for user interaction",
+      "Integrate your existing logo and copy into the design"
+    ],
+    "scope": [
+      {
+        "description": "Landing Page Design",
+        "deliverables": [
+          "Design mockups based on provided assets"
+        ],
+        "service_id": "web_design",
+        "hours": {
+          "minimum": "20",
+          "maximum": "40"
+        },
+        "rationale": "Designing a modern and user-friendly landing page is crucial for the initial impression of your consulting business.",
+        "confidence": "high",
+        "can_price": false,
+        "review_required": true,
+        "review_reason": "Need to review design mockups with client before proceeding with development."
+      },
+      {
+        "description": "Landing Page Development",
+        "deliverables": [
+          "Develop responsive landing page based on approved designs"
+        ],
+        "service_id": "web_development",
+        "hours": {
+          "minimum": "40",
+          "maximum": "80"
+        },
+        "rationale": "Development of the landing page is necessary to ensure it functions as intended and meets all requirements.",
+        "confidence": "high",
+        "can_price": false,
+        "review_required": true,
+        "review_reason": "Need to review development progress with client before final approval."
+      }
+    ],
+    "timeline": [
+      {
+        "name": "Design Phase",
+        "duration": "2 weeks",
+        "description": "Design mockups and get client's feedback"
+      },
+      {
+        "name": "Development Phase",
+        "duration": "2 weeks",
+        "description": "Develop responsive landing page based on approved designs"
+      }
+    ],
+    "assumptions": [
+      "Client provides existing logo and copy for use in design",
+      "Client approves final design mockups before development begins",
+      "Client is available to provide feedback during the design phase"
+    ],
+    "exclusions": [
+      "No API integration or automation tasks requested"
+    ],
+    "risks": [
+      "Design changes may require additional time",
+      "Development issues may arise requiring adjustments"
+    ],
+    "unanswered_questions": [
+      "Is there any specific branding guidelines we should follow?",
+      "Do you have experience working with consulting businesses?"
+    ],
+    "next_steps": [
+      "Review design mockups and provide feedback",
+      "Start development based on approved designs"
+    ],
+    "human_review_flags": [
+      "Design mockup review",
+      "Development progress check"
+    ]
+  },
+  "quotation": {
+    "currency": "USD",
+    "default_hourly_rate": "85",
+    "cli_rate_override": "85",
+    "lines": [
+      {
+        "scope_index": 0,
+        "service_id": "web_design",
+        "hours": {
+          "minimum": "20",
+          "maximum": "40"
+        },
+        "hourly_rate": null,
+        "minimum_cost": null,
+        "maximum_cost": null,
+        "missing_information": "Need to review design mockups with client before proceeding with development."
+      },
+      {
+        "scope_index": 1,
+        "service_id": "web_development",
+        "hours": {
+          "minimum": "40",
+          "maximum": "80"
+        },
+        "hourly_rate": null,
+        "minimum_cost": null,
+        "maximum_cost": null,
+        "missing_information": "Need to review development progress with client before final approval."
+      }
+    ],
+    "estimated_hours": {
+      "minimum": "60",
+      "maximum": "120"
+    },
+    "complete": false,
+    "priced_subtotal_minimum": "0",
+    "priced_subtotal_maximum": "0",
+    "total_minimum": null,
+    "total_maximum": null,
+    "review_required": true
+  },
+  "configuration": {
+    "freelancer_name": "Alex Morgan",
+    "business_name": "Morgan Studio",
+    "contact": "hello@example.test",
+    "currency": "USD",
+    "default_hourly_rate": "75.00",
+    "services": [
+      {
+        "id": "web_design",
+        "name": "Website design",
+        "description": "Responsive page layouts and visual design using supplied brand assets.",
+        "scope_hints": [
+          "landing page design",
+          "mobile layout"
+        ],
+        "hourly_rate": "90.00"
+      },
+      {
+        "id": "web_development",
+        "name": "Website development",
+        "description": "Build responsive websites and basic contact forms.",
+        "scope_hints": [
+          "landing page",
+          "contact form",
+          "mobile website"
+        ],
+        "hourly_rate": null
+      },
+      {
+        "id": "api_integration",
+        "name": "API integration",
+        "description": "Connect an existing application to a documented external API.",
+        "scope_hints": [
+          "API client",
+          "webhook"
+        ],
+        "hourly_rate": null
+      },
+      {
+        "id": "automation",
+        "name": "Workflow automation",
+        "description": "Small local scripts for repetitive data and file tasks.",
+        "scope_hints": [
+          "CSV processing",
+          "file automation"
+        ],
+        "hourly_rate": null
+      }
+    ],
+    "tone": "professional",
+    "payment_terms": "50% deposit after scope approval; balance on acceptance.",
+    "revision_policy": "Two consolidated revision rounds within the approved scope.",
+    "business_terms": [],
+    "inference": {
+      "endpoint": "http://127.0.0.1:11434",
+      "model": "qwen2.5:3b",
+      "timeout_seconds": 180,
+      "num_predict": 2048,
+      "num_ctx": 8192,
+      "temperature": 0.0,
+      "num_thread": 2,
+      "max_brief_chars": 4000
+    }
+  },
+  "style": "friendly",
+  "attempts": 1,
+  "inference_seconds": 139.076
+}

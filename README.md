@@ -16,6 +16,18 @@ service handling, Markdown/JSON pairs, offline tests, and a 12-case evaluation r
 This is an MVP for evaluation; passing tests does not establish production readiness,
 commercial demand, accurate effort estimates or guaranteed time savings.
 
+## Local terminal demo
+
+The project is published at [GhananilShirpurkar/pitchcraft-local](https://github.com/GhananilShirpurkar/pitchcraft-local).
+These are actual screenshots of the CLI running locally with synthetic input and the existing `qwen2.5:3b` model.
+See [demo details and limitations](docs/DEMO.md).
+
+![Local model readiness check](docs/screenshots/01-local-doctor.png)
+
+![Actual generated proposal excerpt](docs/screenshots/03-generated-proposal.png)
+
+[Generation result](docs/screenshots/02-local-generation.png) · [Offline tests and lint](docs/screenshots/04-tests-and-lint.png)
+
 ## How it works
 
 ```mermaid

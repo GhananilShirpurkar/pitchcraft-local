@@ -1,5 +1,8 @@
 # Verification — 2026-10-17
 
+This is the initial implementation record, written before GitHub publication.
+See [the repository demo](DEMO.md) for the later publication and fresh local run.
+
 The project was created in `/home/koanoir/Desktop/Projects/04_hackathons/pitchcraft-local`.
 The destination was absent at inspection; sibling projects were left untouched.
 There was no enclosing Git repository. No commits, pushes, publication or remote

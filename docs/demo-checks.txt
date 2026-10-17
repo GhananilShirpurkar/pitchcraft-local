@@ -1,0 +1,32 @@
+$ .venv/bin/python -m pytest -q --cov=pitchcraft --cov-report=term
+........................................................................ [ 42%]
+........................................................................ [ 84%]
+..........................                                               [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.13-final-0 _______________
+
+Name                              Stmts   Miss  Cover
+-----------------------------------------------------
+src/pitchcraft/__init__.py            1      0   100%
+src/pitchcraft/cli.py                94      3    97%
+src/pitchcraft/config.py             73      2    97%
+src/pitchcraft/errors.py              7      0   100%
+src/pitchcraft/generator.py          53      0   100%
+src/pitchcraft/ollama_client.py      37      0   100%
+src/pitchcraft/outputs.py            58      2    97%
+src/pitchcraft/pricing.py            44      0   100%
+src/pitchcraft/privacy.py            38      1    97%
+src/pitchcraft/prompts.py             7      0   100%
+src/pitchcraft/renderer.py           49      1    98%
+src/pitchcraft/schemas.py            55      0   100%
+-----------------------------------------------------
+TOTAL                               516      9    98%
+170 passed in 2.05s
+
+
+$ .venv/bin/ruff check .
+All checks passed!
+
+
+$ .venv/bin/ruff format --check .
+32 files already formatted
