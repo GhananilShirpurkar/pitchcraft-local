@@ -75,14 +75,32 @@ def test_error_is_not_quality_measure(config, adapter, case):
 def test_fixture_dataset(config):
     cases = json.loads((Path(__file__).parents[1] / "evals/briefs.json").read_text())
     known = {service.id for service in config.services}
-    assert len(cases) == 12
-    assert len({case["id"] for case in cases}) == 12
-    assert {"injection", "unsupported", "ambiguous", "conflicting", "broad"} <= {
-        case["id"] for case in cases
-    }
+    assert len(cases) >= 25
+    assert len({case["id"] for case in cases}) == len(cases)
+    assert {
+        "injection",
+        "unsupported",
+        "ambiguous",
+        "conflicting",
+        "broad",
+        "missing_service_seo",
+        "ambiguous_effort_vague_api",
+        "currency_jpy",
+        "zero_hour_supplied_design",
+    } <= {case["id"] for case in cases}
     assert all(set(case["expected_service_ids"]) <= known for case in cases)
     assert all(len(case["brief"]) <= config.inference.max_brief_chars for case in cases)
     assert all(case["manual_review"] for case in cases)
+
+
+def test_eval_case_currency_override(config, adapter, case):
+    case["currency"] = "JPY"
+    row, doc = evaluate_case(case, config, adapter)
+    assert doc is not None
+    assert doc.configuration.currency == "JPY"
+    assert row["pricing_agrees"] is True
+    assert row["fully_priced"] is True
+    assert row["flagged_for_review"] is True
 
 
 def test_reference_override_and_jpy(config, adapter):

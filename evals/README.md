@@ -1,21 +1,23 @@
 # Local quality evaluation
 
-`briefs.json` contains 12 synthetic cases and explicit expected labels: website,
+`briefs.json` contains 25 synthetic cases and explicit expected labels: website,
 design only, API integration, automation, multiple services, ambiguous request,
 unspecified deadline, unsupported work, missing identity, conflicting requirements,
-broad scope, and malicious embedded instructions. No real client information is used.
+broad scope, malicious embedded instructions, missing service IDs, ambiguous effort,
+multi-currency (`JPY`, `EUR`, `INR`, `GBP`), zero-hour scope, and tight-budget
+named client. No real client information is used.
 
 From the project root with the virtual environment active:
 
 ```bash
 python evals/evaluate.py --dry-run
 python evals/evaluate.py --limit 1 --output out/eval-one.json
-# Optional, slow on a CPU: 12 sequential cases; never parallel model calls.
-python evals/evaluate.py --limit 12 --output out/eval-all.json
+# Optional, slow on a CPU: 25 sequential cases; never parallel model calls.
+python evals/evaluate.py --limit 25 --output out/eval-all.json
 ```
 
 Each case allows at most two calls. At the default 180-second request timeout,
-12 cases may consume many minutes. Use a fresh output path for each run.
+25 cases may consume many minutes. Use a fresh output path for each run.
 Both the report and per-case Markdown/JSON pairs are saved for inspection.
 The runner uses the same protected local adapter as the CLI and never pulls weights.
 

@@ -57,14 +57,26 @@ def evaluate_case(
         "manual_review_checklist": case["manual_review"],
     }
     try:
-        document = generate(case["brief"], config, adapter)
+        case_config = (
+            Config.model_validate({**config.model_dump(), "currency": case["currency"]})
+            if "currency" in case
+            else config
+        )
+        document = generate(case["brief"], case_config, adapter)
         actual = {item.service_id for item in document.proposal.scope if item.service_id}
         expected = set(case["expected_service_ids"])
+        flagged = (
+            any(item.review_required for item in document.proposal.scope)
+            or bool(document.proposal.human_review_flags)
+            or not document.quotation.complete
+        )
         return {
             **base,
             "schema_valid": True,
             "attempts": document.attempts,
             "latency_seconds": document.inference_seconds,
+            "fully_priced": document.quotation.complete,
+            "flagged_for_review": flagged,
             "service_exact_match": actual == expected,
             "actual_service_ids": sorted(actual),
             "expected_service_ids": sorted(expected),
@@ -81,17 +93,19 @@ def evaluate_case(
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=Path("pitchcraft.yaml"))
-    parser.add_argument("--limit", type=int, default=1, help="Cases to run sequentially (1–12)")
+    parser.add_argument("--limit", type=int, default=1, help="Cases to run sequentially")
     parser.add_argument(
         "--dry-run", action="store_true", help="Validate dataset only; no model call"
     )
     parser.add_argument("--output", type=Path, default=Path("evals/results.json"))
     args = parser.parse_args()
-    if not 1 <= args.limit <= 12:
-        parser.error("--limit must be between 1 and 12")
+    if args.limit < 1:
+        parser.error("--limit must be at least 1")
     try:
         cases = json.loads(DATA.read_text(encoding="utf-8"))
-        assert len(cases) == 12 and len({case["id"] for case in cases}) == 12
+        assert len(cases) >= 25 and len({case["id"] for case in cases}) == len(cases)
+        if args.limit > len(cases):
+            parser.error(f"--limit must be between 1 and {len(cases)}")
         for case in cases:
             assert case["brief"].strip() and isinstance(case["expected_service_ids"], list)
         if args.dry_run:
@@ -117,6 +131,8 @@ def main() -> int:
         report = {
             "model": config.inference.model,
             "case_count": len(results),
+            "fully_priced_count": sum(1 for row in results if row.get("fully_priced")),
+            "flagged_for_review_count": sum(1 for row in results if row.get("flagged_for_review")),
             "quality_note": "Unsupported claims and effort realism require human review; "
             "passing schema does not imply correct content.",
             "results": results,

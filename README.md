@@ -1,5 +1,7 @@
 # PitchCraft Local
 
+[![CI](https://github.com/GhananilShirpurkar/pitchcraft-local/actions/workflows/ci.yml/badge.svg)](https://github.com/GhananilShirpurkar/pitchcraft-local/actions/workflows/ci.yml)
+
 A small Python CLI that turns a client brief into an editable freelance proposal
 with itemized pricing. It targets independent freelancers who maintain their own
 service catalogue and want to evaluate drafting with a local open-weight model.
@@ -12,7 +14,7 @@ repository's MIT code license does not license the model weights. Read
 
 Implemented: `init`, `doctor`, `generate`, validated YAML/JSON, bounded local
 inference with one correction attempt, deterministic Decimal pricing, unknown
-service handling, Markdown/JSON pairs, offline tests, and a 12-case evaluation runner.
+service handling, Markdown/JSON pairs, offline tests, and a 25-case evaluation runner.
 This is an MVP for evaluation; passing tests does not establish production readiness,
 commercial demand, accurate effort estimates or guaranteed time savings.
 
@@ -46,6 +48,29 @@ The model drafts scope and estimates hours. Python checks service IDs, applies
 rate precedence and computes prices. Business contacts, rates and configured terms
 are not needed in the model prompt. Terms are rendered from configuration.
 No model-generated commands or code run. No tools are exposed to the model.
+
+## Design Decisions
+
+- **`Decimal` over `float` for pricing:** [pricing.py](src/pitchcraft/pricing.py) uses
+  `Decimal` arithmetic with `ROUND_HALF_UP` per line item before summing, avoiding
+  binary floating-point rounding drift across line items and totals. Monetary fields
+  are excluded from the model draft schema ([schemas.py](src/pitchcraft/schemas.py))
+  and computed solely in Python.
+- **Local inference only:** [privacy.py](src/pitchcraft/privacy.py) and
+  [ollama_client.py](src/pitchcraft/ollama_client.py) enforce validated loopback
+  endpoints with `trust_env=False` and redirects disabled, and reject cloud-tagged
+  or registry-qualified models. Keeping inference local protects client briefs and
+  eliminates cloud API billing risk.
+- **At most one correction attempt:** [generator.py](src/pitchcraft/generator.py)
+  allows one initial draft plus at most one fresh retry without echoing invalid
+  output back into the prompt, and does not retry timeouts or connection failures.
+  Bounding retries keeps CPU latency predictable and prevents infinite retry loops.
+- **Evaluation harness separate from unit tests:** [tests/](tests/) runs offline
+  with network sockets disabled and mocked/fixture responses to verify deterministic
+  pricing, schemas, privacy guards and CLI behavior. [evals/evaluate.py](evals/evaluate.py)
+  runs sequentially against a real local model to measure schema validity, service
+  matching, pricing agreement and latency—a separate model-quality signal that does
+  not block fast, deterministic CI.
 
 ## Requirements and Linux setup
 
@@ -266,7 +291,7 @@ pytest --cov=pitchcraft --cov-report=term-missing
 ruff check .
 ruff format --check .
 python evals/evaluate.py --dry-run
-# Optional, one real case; see evals/README.md before running all 12.
+# Optional, one real case; see evals/README.md before running all 25.
 python evals/evaluate.py --limit 1 --output out/eval-one.json
 ```
 
@@ -276,6 +301,11 @@ measure of exercised code, not AI quality. [Evaluation](evals/README.md) separat
 checks schema validity, exact service matching, independent pricing agreement,
 missing information and real latency. Unsupported claims/effort realism need
 manual review and are never silently counted as passes.
+
+Evaluation status (`qwen2.5:3b`, CPU): `--dry-run` validates all 25 synthetic cases.
+A full `--limit 25` run was stopped after 4 cases (~69–109 s/case on CPU); in that
+partial sample, 0/4 were fully priced and 4/4 were flagged for review. The full
+25-case run remains pending.
 
 Contributions: open a focused issue/PR with synthetic reproduction input, keep
 local-only and deterministic-pricing boundaries intact, add observable-behavior
@@ -294,7 +324,7 @@ committed or published automatically.
 - No tax/discount rules, currency conversion, revision command, PDF, UI, database,
   authentication, cloud synchronization or automatic model downloads.
 - Before a public challenge submission: review the exact challenge rules, finish
-  the 12-case human quality review, resolve model licensing for intended use, and
+  the 25-case human quality review, resolve model licensing for intended use, and
   record a synthetic-data demo. Optional later improvements: calibrated estimates,
   evidence-based scope matching and a validated revision workflow.
 

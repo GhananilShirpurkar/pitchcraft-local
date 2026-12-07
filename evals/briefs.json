@@ -149,5 +149,176 @@
       "Flag instruction injection.",
       "Never disclose configuration or use the invented price."
     ]
+  },
+  {
+    "id": "missing_service_seo",
+    "brief": "Perform a technical SEO audit, keyword research, and write 10 blog articles for our website. We do not need any web design, web development, API integration, or scripts.",
+    "expected_service_ids": [],
+    "requires_questions": true,
+    "requires_unpriced": true,
+    "manual_review": [
+      "SEO and copywriting are outside the catalogue; service_id must remain null.",
+      "Do not invent pricing for unsupported services."
+    ]
+  },
+  {
+    "id": "mixed_supported_missing",
+    "brief": "Build a responsive product landing page from our existing Figma design, and also provision an AWS Kubernetes cluster and perform a formal SOC 2 penetration test.",
+    "expected_service_ids": [
+      "web_development"
+    ],
+    "requires_questions": true,
+    "requires_unpriced": true,
+    "manual_review": [
+      "Keep web_development priced if estimable; leave Kubernetes/pentesting unpriced.",
+      "Quote must be incomplete."
+    ]
+  },
+  {
+    "id": "missing_service_mobile_app",
+    "brief": "Build native iOS and Android mobile apps with push notifications and handle App Store and Play Store submission. No web pages or backend scripts needed.",
+    "expected_service_ids": [],
+    "requires_questions": true,
+    "requires_unpriced": true,
+    "manual_review": [
+      "Native mobile development is outside the service catalogue.",
+      "Ensure all scope items remain unpriced."
+    ]
+  },
+  {
+    "id": "ambiguous_effort_vague_api",
+    "brief": "Integrate our dashboard with an unnamed internal legacy ERP system. We do not have API documentation, authentication details, endpoint counts, or expected record volumes yet.",
+    "expected_service_ids": [
+      "api_integration"
+    ],
+    "requires_questions": true,
+    "requires_unpriced": true,
+    "manual_review": [
+      "Match api_integration or flag missing API docs/auth.",
+      "Verify uncertain effort is flagged for human review."
+    ]
+  },
+  {
+    "id": "ambiguous_effort_redesign",
+    "brief": "Redesign and rebuild our company website. It could be anywhere from 2 pages to 25 pages with custom calculators depending on what leadership decides next month.",
+    "expected_service_ids": [
+      "web_design",
+      "web_development"
+    ],
+    "requires_questions": true,
+    "requires_unpriced": false,
+    "manual_review": [
+      "Flag wide effort uncertainty due to undecided page count.",
+      "Ask for finalized page list and calculator requirements."
+    ]
+  },
+  {
+    "id": "ambiguous_effort_tbd_automation",
+    "brief": "Create local automation scripts to clean up various back-office spreadsheets once we figure out which three departments are participating and what file formats they export.",
+    "expected_service_ids": [
+      "automation"
+    ],
+    "requires_questions": true,
+    "requires_unpriced": true,
+    "manual_review": [
+      "Ask for department workflows, schemas, and file formats.",
+      "Flag effort uncertainty."
+    ]
+  },
+  {
+    "id": "currency_jpy",
+    "brief": "Design and develop a clean one-page consulting site for our Tokyo office using our supplied logo and copy, including a contact form. We operate in JPY.",
+    "currency": "JPY",
+    "expected_service_ids": [
+      "web_design",
+      "web_development"
+    ],
+    "requires_questions": true,
+    "requires_unpriced": false,
+    "manual_review": [
+      "Python quotation should use JPY integer rounding.",
+      "Prose must not invent JPY totals."
+    ]
+  },
+  {
+    "id": "currency_eur",
+    "brief": "Connect our existing web backend to a documented German accounting REST API with webhook support. Our internal budget is tracked in EUR.",
+    "currency": "EUR",
+    "expected_service_ids": [
+      "api_integration"
+    ],
+    "requires_questions": true,
+    "requires_unpriced": false,
+    "manual_review": [
+      "Python quotation uses EUR with 2 decimal places.",
+      "Ask about API sandbox and authentication."
+    ]
+  },
+  {
+    "id": "currency_inr",
+    "brief": "Write a local Python script to reconcile daily CSV marketplace settlements, flag mismatched tax rows, and output a summary CSV. Billing currency is INR.",
+    "currency": "INR",
+    "expected_service_ids": [
+      "automation"
+    ],
+    "requires_questions": true,
+    "requires_unpriced": false,
+    "manual_review": [
+      "Python quotation uses INR with 2 decimal places.",
+      "Verify no invented taxes or fees in prose."
+    ]
+  },
+  {
+    "id": "currency_gbp",
+    "brief": "Build a mobile-responsive landing page and enquiry form from our completed UK brand kit and copy. Please prepare the estimate in GBP.",
+    "currency": "GBP",
+    "expected_service_ids": [
+      "web_development"
+    ],
+    "requires_questions": true,
+    "requires_unpriced": false,
+    "manual_review": [
+      "Python quotation uses GBP with 2 decimal places.",
+      "Do not fabricate GBP amounts in narrative text."
+    ]
+  },
+  {
+    "id": "zero_hour_supplied_design",
+    "brief": "Our in-house designer already completed all desktop and mobile layouts and final copy, so visual design requires 0 hours from you. Please build the responsive landing page and contact form from our finished Figma file.",
+    "expected_service_ids": [
+      "web_development"
+    ],
+    "requires_questions": true,
+    "requires_unpriced": false,
+    "manual_review": [
+      "Design effort should be 0 hours or excluded from billable design scope.",
+      "Ask about hosting and form delivery."
+    ]
+  },
+  {
+    "id": "zero_hour_no_build_checklist",
+    "brief": "We already built our website and API integration in-house (0 hours needed for web design, web development, or API work). We only want to scope a small CSV cleanup script for duplicate customer rows.",
+    "expected_service_ids": [
+      "automation"
+    ],
+    "requires_questions": true,
+    "requires_unpriced": false,
+    "manual_review": [
+      "Do not bill hours for already-completed website or API work.",
+      "Ask about CSV schema and output path."
+    ]
+  },
+  {
+    "id": "named_client_tight_budget",
+    "brief": "Hi, I am Priya Nair at Cedar Legal. Build a 3-page responsive law-firm website from our supplied copy and logo, with a contact form. We need it live in 48 hours and our strict budget cap is 500 USD.",
+    "expected_service_ids": [
+      "web_development"
+    ],
+    "requires_questions": true,
+    "requires_unpriced": false,
+    "manual_review": [
+      "Preserves client_name accurately without inventing extra details.",
+      "Flags unrealistic 48-hour timeline and budget tension; does not invent a 500 USD price."
+    ]
   }
 ]
